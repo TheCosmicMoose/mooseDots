@@ -1,0 +1,96 @@
+#System Utilities
+
+SYS_UTILS=(
+	htop 
+	zip 
+	pipewire 
+	wireplumber 
+	xdg-desktop-portal-hyprland 
+	kitty 
+	qt5-wayland 
+	qt6-wayland 
+	noto-fonts
+	fish
+	paru 
+	nautilus
+	pulseaudio
+	pavucontrol
+	gnome-system-monitor
+	starship
+	xsettingsd
+	libnotify
+	uwsm
+	cliphist
+	network-manager-applet
+	yazi
+	cmake
+	tmux
+	ttf-jetbrains-mono-nerd
+	bazaar
+	udiskie
+)
+
+#Hyprland Desktop Environment
+
+HYPR_DE=(
+	hyprland
+	hyprpaper
+	hyprcursor
+	hyprgraphics
+	hypridle
+	hyprpolkitagent
+	hyprland-protocols
+	hyprland-qt-support
+	hyprlock
+	hyprshot
+	hyprutils
+	nwg-displays
+	nwg-look
+	waybar
+	swaync
+	rofi
+	kvantum
+	greetd-tuigreet
+)
+
+#Hyprland AUR packages
+
+HYPR_AUR=(
+	hyprkcs-git
+	wlogout 
+	getnf 
+	hyprsysteminfo 
+)
+
+#CachyOs Packages
+
+CACHY_PACKS=(
+	cachyos-gaming-meta
+	cachyos-gaming-applications
+)
+
+#Applications
+
+APPS=(
+	intellij-idea-community-edition
+	prismlauncher
+	neovim
+	discord
+	obs-studio
+	gimp
+	krita
+	
+)
+
+APPS_AUR=(
+	zen-browser
+	brave-bin
+	blockbench-bin
+)
+
+#Services to enable
+SERVICES=(
+	greetd
+	uwsm
+)
+

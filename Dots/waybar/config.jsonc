@@ -1,0 +1,52 @@
+{
+	"layer": "top",
+	"modules-left": ["hyprland/workspaces", "mpd"],
+	"modules-center": ["hyprland/window"],
+	"modules-right": ["network", "pulseaudio", "cpu", "memory", "clock", "custom/power"],
+
+	"hyprland/window": {
+		"separate-outputs":true,
+		"format": "{initialTitle}"
+	},
+	
+	"mpd": {
+		"tooltip": false,
+		"format": "{stateIcon} {artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S})",
+		"format-disconnected": "ﳌ",
+		"format-stopped": "󰓛",
+        "state-icons": {
+            "playing": "󰐊",
+            "paused": "󰏤"
+        }
+	},
+	"pulseaudio": {
+		"tooltip": true,
+		"scroll-step": 5,
+		"format": "{icon} {volume}%",
+		"format-icons": {
+			"default": ["", "", ""]
+		},
+		"scroll-step": 1,
+		"on-click": "pavucontrol"
+	},
+	"network": {
+		"tooltip": true,
+		"format-wifi": " {essid} {ipaddr}",
+		"format-ethernet": " {ipaddr}",
+		"on-click": "nm-connection-editor"
+	},
+	"cpu": {
+		"tooltip": true,
+		"format": " {}%",
+		"on-click": "gnome-system-monitor"
+	},
+	"memory": {
+		"tooltip": true,
+		"format": " {}%",
+		"on-click": "gnome-system-monitor"
+	},
+	"custom/power": {
+		"format": "⏻",
+		"on-click": "wlogout -b 6"
+	}
+}
