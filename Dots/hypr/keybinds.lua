@@ -24,17 +24,17 @@ hl.bind(mainMod .. " + SHIFT + F11", hl.dsp.window.fullscreen({ mode = "fullscre
 
 -- Move focus with mainMod + j,k,l,; --
 
-hl.bind(mainMod .. " + J", hl.dsp.focus({ direction = "left"}))
-hl.bind(mainMod .. " + K", hl.dsp.focus({ direction = "right"}))
-hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "up"}))
-hl.bind(mainMod .. " + SEMICOLON", hl.dsp.focus({ direction = "down"}))
+hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left"}))
+hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right"}))
+hl.bind(mainMod .. " + K", hl.dsp.focus({ direction = "up"}))
+hl.bind(mainMod .. " + J", hl.dsp.focus({ direction = "down"}))
 
 -- Swap window positons with mainMod + ALT + j,k,l,; --
 
-hl.bind(mainMod .. " + ALT + J", hl.dsp.window.swap({ direction = "left"}))
-hl.bind(mainMod .. " + ALT + K", hl.dsp.window.swap({ direction = "right"}))
-hl.bind(mainMod .. " + ALT + L", hl.dsp.window.swap({ direction = "up"}))
-hl.bind(mainMod .. " + ALT + SEMICOLON", hl.dsp.window.swap({ direction = "down"})) 
+hl.bind(mainMod .. " + ALT + H", hl.dsp.window.swap({ direction = "left"}))
+hl.bind(mainMod .. " + ALT + L", hl.dsp.window.swap({ direction = "right"}))
+hl.bind(mainMod .. " + ALT + K", hl.dsp.window.swap({ direction = "up"}))
+hl.bind(mainMod .. " + ALT + J", hl.dsp.window.swap({ direction = "down"})) 
 
 -- Switch Workspaces with mainMod + [0-9] --
 -- Move active window to a workspace with mainMod + Shift + [0-9] --
@@ -63,7 +63,7 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(editor))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
-hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(lockScreen))
+hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprpicker -n --output-format=hex -a"))
 hl.bind("CTRL + ALT + DELETE", hl.dsp.exec_cmd(shutDown))
 hl.bind(mainMod .. " + SLASH", hl.dsp.exec_cmd(keybindHint))
 hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m output"))
@@ -86,3 +86,16 @@ hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = tr
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+
+-- Enable Natural Scrolling -- 
+hl.config({
+	input = {
+		sensitivity = -0.9,
+		touchpad = {
+			natural_scroll = true,
+			scroll_factor = 0.2,
+			clickfinger_behavior = true
+		}
+	}
+})
+

@@ -20,7 +20,6 @@
 ---- REQUIRE -----
 ------------------
 
-require("monitors")
 require("autostart")
 require("keybinds")
 require("theme")
@@ -162,10 +161,6 @@ hl.config({
         follow_mouse = 1,
 
         sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
-
-        touchpad = {
-            natural_scroll = false,
-        },
     },
 })
 
@@ -232,3 +227,4 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+hl.config({ xwayland = {force_zero_scaling = true} })

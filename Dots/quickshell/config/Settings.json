@@ -1,0 +1,11 @@
+{
+    "weather": {
+        "weatherLatitude":      35.399121,
+        "weatherLongitude":     -78.8156,
+        "useFahrenheit":        true,
+        "weatherCity":          "Lillington",
+        "weatherState":         "NC",
+        "weatherCountry":       "USA",
+        "openWeatherAPIKey":    "0fcf28eaa46574deb478dfd0aa797213"
+    }
+}
