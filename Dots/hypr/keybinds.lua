@@ -6,8 +6,8 @@
 
 local terminal = "kitty"
 local fileManager = "nautilus"
-local menu = "rofi -show drun"
-local keybindHint = "rofi"
+local menu = "vicinae toggle"
+local keybindHint = "vicinae toggle"
 local browser = "zen-browser"
 local editor = "idea"
 local lockScreen = "hyprlock"

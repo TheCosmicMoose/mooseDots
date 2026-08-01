@@ -4,11 +4,11 @@ import "../../theme/"
 
 Text {
 	id: root
-	color:		Gruvbox.textPrimary
+	color:		Theme.textPrimary
 	font.bold:	true
-	font.family:	Gruvbox.fontFamily
-	font.pointSize:	Gruvbox.fontSizePrimary
-	topPadding:	Metrics.barPadding
+	font.family:	Theme.fontFamily
+	font.pointSize:	Theme.fontSizePrimary
+	topPadding:	Theme.barPadding
 
 	text:		"|"
 }

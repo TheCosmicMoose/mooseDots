@@ -5,11 +5,11 @@ import "../../theme/"
 
 Text {
 	id: clock
-	color: 		Gruvbox.textSecondary
-	font.family:	Gruvbox.fontFamily
-	font.pointSize:	Gruvbox.fontSizePrimary
+	color: 		Theme.textSecondary
+	font.family:	Theme.fontFamily
+	font.pointSize:	Theme.fontSizePrimary
 	font.bold:	true
-	topPadding:	Metrics.barPadding
+	topPadding:	Theme.barPadding
 
 	text: Qt.formatDateTime(new Date(), "HH:mm")
 
@@ -20,7 +20,6 @@ Text {
 		onTriggered: {
 			clock.text = Qt.formatDateTime(new Date(), "HH:mm")
 			var date = new Date();
-			root.currentHour = date.getHours();
 		}
 	}
 }

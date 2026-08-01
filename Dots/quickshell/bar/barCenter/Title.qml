@@ -7,11 +7,11 @@ import "../../theme"
 Text {
 	id: 	root
 
-	color:			Gruvbox.textPrimary
+	color:			Theme.textPrimary
 	font.bold:		true
-	font.family:		Gruvbox.fontFamily
-	font.pointSize:		11
-	topPadding:		Metrics.barPadding
+	font.family:		Theme.fontFamily
+	font.pointSize:		Theme.fontSizePrimary
+	topPadding:		Theme.barPadding
 
 	//text: Hyprland.activeToplevel ? Hyprland.activeToplevel.title: "Desktop"
 	text: {

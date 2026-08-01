@@ -6,31 +6,30 @@
 hl.config({
 	general = {
 		gaps_in = 2,
-		gaps_out = 10,
+		gaps_out = 2,
 
 		border_size = 2,
 
 		col = {
 			active_border = {colors = {"rgba(cc241dee)", "rgba(fb4934ee)"}, angle = 45 },
-			inactive_border = "rgba(282828aa)",
+			inactive_border = "rgba(443832aa)",
 		},
 
 		resize_on_border = true,
 		allow_tearing = false,
-		
+
 		layout = "dwindle",
 	},
 	decoration = {
 		rounding =  10,
 		rounding_power = 2,
-		
-		active_opacity = 0.9,
-		inactive_opacity = 0.8,
+		active_opacity = 0.75,
+		inactive_opacity = 0.5,
 
 		shadow = {
 			enabled = false,
 		},
-		
+
 		blur = {
 			enabled = true,
 			size = 6,

@@ -8,70 +8,86 @@ import "../../services/"
 Rectangle {
 	id: root
 
-	height: 	Metrics.wsDotSize
-	width:		readOut.width + height
-	radius:		height/2
-	color: {
-		if (connectionType === "ethernet") return Gruvbox.accentPurple
-		if (connectionType === "wifi") return Gruvbox.accentAqua
-		else return Gruvbox.bgModule
-	}
-	
-	property bool showInfo:			false
-	property string connectionType:		SystemInfo.networkType
-	property string networkName: {
-		if (SystemInfo.networkType === "ethernet") return "Ethernet Connected"
-		if (SystemInfo.networkType === "wifi") return SystemInfo.networkInfo
-		return "No Network Connection"
-	}
+	height: 	Theme.modDotSize
+	width:		networkRow.width + height
+	radius:		Theme.dotRadius
+	color: 		networkColor
 
+	property bool wired:		Networking.devices.values[0].connected
+	property bool wifi:		Networking.devices.values[1].connected
+	property bool connected:	wired||wifi
+	property string wifiName:	Networking.devices.values[1].networks.values[0].name
+	property string wiredAddress:	Networking.devices.values[0].networks.address
+	property bool fullConnection:	Networking.connectivity == 4
+	property bool showDetails:	false
+	property real signalStrength: {
+		if(wifi) {
+			return Networking.devices.values[1].networks.values[0].signalStrength
+		}
+		else return 0
+	}
 	property string networkIcon: {
-		if (root.connectionType === "ethernet") return ""
-		if (root.connectionType === "wifi") return ""
-		return "󰱟"
+		if(wired) {
+			if(fullConnection) return ""
+			else return "󰈀"
+		}
+		if(wifi) {
+			if(fullConnection) {
+				if(signalStrength > 0.8) return "󰤨"
+				if(signalStrength > 0.6) return "󰤥"
+				if(signalStrength > 0.4) return "󰤢"
+				if(signalStrength > 0.2) return "󰤟"
+				else if(signalStrength <= 0.2) return "󰤯"
+			}
+			else return "󰤫"
+		}
+		else return "󰅛"
+	}
+	property color networkColor: {
+		if(wired) return Theme.accentOrange
+		if(wifi) return Theme.accentAqua
+		else return Theme.bgModule
 	}
 
-	Behavior on width {NumberAnimation {duration: 50} }
-	Behavior on color {ColorAnimation {duration: 200} }
+	Behavior on width {NumberAnimation {duration:Theme.animDuration}}
+	Behavior on color {ColorAnimation {duration:Theme.animDuration}}
 
 	Row {
-		id: readOut
-		spacing:		2
+		id: networkRow
 		anchors.centerIn:	parent
-		width:			type.width + name.width
 
 		Text {
-			id:	type
-			font.family:		Gruvbox.fontFamily
-			font.pointSize:		Gruvbox.fontSizePrimary
-			color:			Gruvbox.textPrimary
-			
-			text:			root.networkIcon			
+			id: iconDisplay
+			font.family:	Theme.fontFamily
+			font.pointSize:	Theme.fontSizeLarge
+			color:		Theme.textPrimary
+			text:		root.networkIcon
 		}
 		Text {
-			id:	name
-			font.family:		Gruvbox.fontFamily
-			font.pointSize:		Gruvbox.fontSizePrimary
-			color:			Gruvbox.textPrimary
-			visible:		root.showInfo
-			elide:			Text.ElideRight
+			id: detailsDisplay
+			font.family:	Theme.fontFamily
+			font.pointSize:	Theme.fontSizePrimary
+			color:		Theme.textSecondary
 			text: {
-				if (!name.visible) {return ""}
-				return "| " + root.networkName
+				if(!root.showDetails) return ""
+				if(root.wired) return " | " + root.wiredAddress
+				if(root.wifi) return " | " + root.wifiName
+				else return " | Disconnected"
 			}
-			Behavior on width {NumberAnimation {duration: 400}}
 		}
 	}
 	MouseArea {
 		anchors.fill:		parent
-		cursorShape:		Qt.PointingHandCursor
 		hoverEnabled:		true
 
 		onContainsMouseChanged: {
-			if (containsMouse) {root.showInfo = true}
-			else {root.showInfo = false}
+			if(containsMouse)root.showDetails = true
+			else root.showDetails = false
 		}
 		onClicked: {
+
+		}
+		onDoubleClicked: {
 			Quickshell.execDetached("nm-connection-editor")
 		}
 	}

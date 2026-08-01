@@ -5,15 +5,10 @@ import "../../theme/"
 Rectangle {
 	id: root
 
-	height:		Metrics.wsDotSize+2
+	height:		Theme.modDotSize+2
 	width:		68
-	radius:		height/2
-	//gradient: Gradient {
-	//	orientation: Gradient.Horizontal
-	//	GradientStop {position: 0.0; color: Gruvbox.accentAqua}
-	//	GradientStop {position: 1.0; color: Gruvbox.accentPurple}
-	//}
-	color:	Gruvbox.bgModule
+	radius:		Theme.dotRadius
+	color:		Theme.bgModule
 		
 	Row {
 		id: gauges

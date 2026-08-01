@@ -6,11 +6,12 @@ import "./barLeft"
 import "./barCenter"
 import "./barRight"
 import "../theme"
+import "../widgets"
 
 PanelWindow {
 	id: 			root
 	color: 			"transparent"
-	implicitHeight: 	40
+	implicitHeight:		40
 	anchors {
 		top: 		true
 		left: 		true
@@ -21,11 +22,13 @@ PanelWindow {
 		id:			leftBar
 		height:			Metrics.barHeight
 		anchors.left:		parent.left
-		anchors.margins: 	12
+		anchors.leftMargin: 	12
 
 		LeftModule {
 			id: 			leftModule
-			anchors.centerIn:	parent
+			anchors.verticalCenter:	parent.verticalCenter
+			anchors.verticalCenterOffset:	-4
+			anchors.left:		parent.left
 		}
 	}
 	Item {
@@ -46,7 +49,9 @@ PanelWindow {
 
 		RightModule {
 			id:			rightModule
-			anchors.centerIn:	parent
+			anchors.right:		parent.right
+			anchors.verticalCenter:	parent.verticalCenter
+			anchors.verticalCenterOffset:	-4
 		}
 	}
 }

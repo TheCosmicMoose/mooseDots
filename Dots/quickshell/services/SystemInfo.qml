@@ -3,14 +3,40 @@ pragma Singleton
 import Quickshell
 import Quickshell.Io
 import QtQuick
+import Quickshell.Services.Pipewire
 
 Singleton {
 	id: root
 	property string cpuUsage:	"0"
 	property string memoryUsage:	"0"
-	property string networkInfo:	"Disconnected"
-	property string networkType:	"disconnected"
 	property string temperature:	"0°C"
+
+	//Create arrays to capture the past 5 cpu and memory usage values
+	property var cpuCache: [0,0,0,0,0]
+	property var memCache: [0,0,0,0,0]
+
+	//Function that shifts values to the left and sets the terminal value to the current cpu Usage
+	
+	function updateCpu() {
+		
+		let updatedCpu = cpuCache
+
+		for (var i = 0; i < cpuCache.length-1; i++) {
+			updatedCpu[i] = cpuCache[i+1]
+		}
+		updatedCpu[cpuCache.length-1] = parseFloat(cpuUsage)
+		cpuCache = updatedCpu
+	}
+	function updateMem() {
+		
+		let updatedMem = memCache
+
+		for (var j = 0; j < memCache.length-1; j++) {
+			updatedMem[j] = memCache[j+1]
+		}
+		updatedMem[memCache.length-1] = parseFloat(memoryUsage)
+		memCache = updatedMem
+	}
 
 
 	//CPU Usage Info
@@ -38,33 +64,17 @@ Singleton {
 			}
 		}
 	}
-
-	//Network Info (ethernet prio over wifi
-	Process {
-		id: netProc
-		command: ["bash", "-c", "eth=$(nmcli -t -f type,state dev 2>/dev/null | grep '^ethernet:connected'); if [ -n \"$eth\" ]; then echo 'ethernet:Ethernet'; else wifi=$(nmcli -t -f active,ssid dev wifi 2>/dev/null | grep '^yes' | cut -d: -f2); if [ -n \"$wifi\" ]; then echo \"wifi:$wifi\"; else echo 'disconnected:'; fi; fi"]
-		running: true
-
-		stdout: StdioCollector {
-			onStreamFinished: {
-				const result = text.trim()
-				const colonIdx = result.indexOf(':')
-				const type = result.substring(0, colonIdx)
-				const info = result.substring(colonIdx + 1)
-				root.networkType = type
-				root.networkInfo = info || "Disconnected"
-			}
-		}
-	}
+	
 
 	Timer {
 		interval: 	1000
 		running: 	true
 		repeat:		true
 		onTriggered: {
-			netProc.running = true
 			cpuProc.running = true
 			memProc.running = true
+			root.updateCpu()
+			root.updateMem()
 		}
 	}
 }

@@ -9,7 +9,7 @@ QtObject {
 	property int spacing:		10
 
 	// -- Module Padding --
-	property int barPadding:	12
+	property int barPadding:	2
 	property int horizontalPadding:	10
 	property int verticalPadding:	16
 	property int sideMargin:	16
@@ -23,9 +23,10 @@ QtObject {
 
 	property int rBarMinWidth:	180
 	property int rBarMaxWidth:	360
-
+	
+	property int wsContainerHeight:	40
 	property int wsPadding:		12
-	property int wsDotSize:		30
+	property int wsDotSize:		32
 	property int wsSpacing:		4
 	property int wsActiveWidth:	42
 

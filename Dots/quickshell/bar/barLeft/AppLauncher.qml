@@ -7,10 +7,10 @@ import "../../theme"
 Rectangle {
 	id: appButton
 
-	color:				Gruvbox.accentAqua
-	radius:				height/2
-	height:				Metrics.wsDotSize
-	width:				Metrics.wsActiveWidth
+	color:				Theme.accentAqua
+	radius:				Theme.dotRadius
+	height:				Theme.modDotSize
+	width:				Theme.wsActiveWidth
 
 	Behavior on color{ColorAnimation {duration: 200}}
 
@@ -21,9 +21,9 @@ Rectangle {
 	Text {
 		anchors.centerIn:	parent
 		text:			""
-		color:			Gruvbox.textPrimary
-		font.family:		Gruvbox.fontFamily
-		font.pointSize:		Gruvbox.fontSizePrimary
+		color:			Theme.textPrimary
+		font.family:		Theme.fontFamily
+		font.pointSize:		Theme.fontSizePrimary
 	}
 	MouseArea {
 		anchors.fill:		parent
@@ -31,8 +31,8 @@ Rectangle {
 		hoverEnabled:		true
 
 		onContainsMouseChanged: {
-			if (containsMouse) appButton.color = "#8ec07c"
-			else appButton.color = Gruvbox.accentAqua
+			if (containsMouse) appButton.color = Theme.highlightAqua
+			else appButton.color = Theme.accentAqua
 		}
 		onClicked: {
 			appCommand.running = true

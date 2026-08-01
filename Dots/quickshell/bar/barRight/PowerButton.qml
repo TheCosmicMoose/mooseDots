@@ -7,10 +7,10 @@ import "../../theme"
 Rectangle {
 	id: root
 
-	color:			Gruvbox.accentRed
-	radius:			height/2
-	height:			Metrics.wsDotSize
-	width:			Metrics.wsDotSize
+	color:			Theme.accentRed
+	radius:			Theme.dotRadius
+	height:			Theme.modDotSize
+	width:			Theme.modDotSize
 
 	Process {
 		id: 		pbCommand
@@ -19,9 +19,9 @@ Rectangle {
 	Text {
 		anchors.centerIn:		parent
 		text: 				"⏻"
-		color:				Gruvbox.textPrimary
-		font.family:			Gruvbox.fontFamily
-		font.pointSize:			Gruvbox.fontSizePrimary
+		color:				Theme.textPrimary
+		font.family:			Theme.fontFamily
+		font.pointSize:			Theme.fontSizePrimary
 	}
 	MouseArea {
 		anchors.fill:			parent
@@ -29,8 +29,8 @@ Rectangle {
 		hoverEnabled:			true
 
 		onContainsMouseChanged: {
-			if(containsMouse) root.color = "#fb4934"
-			else root.color = Gruvbox.accentRed
+			if(containsMouse) root.color = Theme.highlightRed
+			else root.color = Theme.accentRed
 		}
 		onClicked: {
 			pbCommand.running =  true

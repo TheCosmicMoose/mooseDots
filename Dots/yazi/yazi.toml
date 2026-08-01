@@ -1,0 +1,10 @@
+[mgr]
+sort_dir_first=true
+
+[preview]
+wrap = "yes"
+
+[opener]
+edit = [
+	{run = "${EDITOR:-nvim} %s", desc = "$EDITOR", for = "unix", block = true}
+]

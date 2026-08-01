@@ -9,28 +9,28 @@ Rectangle {
 	property int currentHour: 0;
 
 	color: {
-			if (currentHour >= 21 || currentHour<= 5) {return Gruvbox.bgSecondary}
-			if (currentHour > 5 && currentHour<7) {return Gruvbox.accentOrange}
-			if (currentHour >=7 && currentHour<8) {return Gruvbox.accentYellow}
-			if (currentHour >=8 && currentHour<11) {return Gruvbox.accentAqua}
-			if (currentHour >=11 && currentHour<18) {return Gruvbox.accentBlue}
-			if (currentHour >=18 && currentHour<20) {return Gruvbox.accentOrange}
-			if (currentHour >=20 && currentHour<21) {return Gruvbox.accentPurple}
-			else return Gruvbox.bgSecondary;
+			if (currentHour >= 21 || currentHour<= 5) {return Theme.bgSecondary}
+			if (currentHour > 5 && currentHour<7) {return Theme.accentOrange}
+			if (currentHour >=7 && currentHour<8) {return Theme.accentYellow}
+			if (currentHour >=8 && currentHour<11) {return Theme.accentAqua}
+			if (currentHour >=11 && currentHour<18) {return Theme.accentBlue}
+			if (currentHour >=18 && currentHour<20) {return Theme.accentOrange}
+			if (currentHour >=20 && currentHour<21) {return Theme.accentPurple}
+			else return Theme.bgSecondary;
 			}
 
 	Behavior on color { ColorAnimation { duration: 400; } }
 
-	height:		Metrics.wsDotSize
-	radius:		height/2
+	height:		Theme.modDotSize
+	radius:		Theme.dotRadius
 	width:		(clock.width + height)
 	
 	
 	Text {
 		id:clock
-		color:			Gruvbox.textPrimary
-		font.family:		Gruvbox.fontFamily
-		font.pointSize:		Gruvbox.fontSizePrimary
+		color:			Theme.textPrimary
+		font.family:		Theme.fontFamily
+		font.pointSize:		Theme.fontSizePrimary
 		font.bold:		true
 		anchors.centerIn:	parent
 		topPadding:			4

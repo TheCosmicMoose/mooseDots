@@ -7,28 +7,28 @@ import "../../theme/"
 Rectangle {
 	id: root
 
-	height:		Metrics.wsDotSize
-	radius:		height/2
+	height:		Theme.modDotSize
+	radius:		Theme.dotRadius
 	width:		batteryDisplay.width + height
-	
+
 	color: {
-		if (batteryPercent == 100)	{ return Gruvbox.accentGray}
-		if (batteryPercent >  50)	{ return Gruvbox.accentGreen}
-		if (batteryPercent >  25)	{ return Gruvbox.accentYellow}
-		if (batteryPercent >  5)	{ return Gruvbox.accentOrange}
-		if (batteryPercent <= 5)	{ return Gruvbox.bgPrimary}
+		if (batteryPercent == 100)	{ return Theme.accentGray}
+		if (batteryPercent >  50)	{ return Theme.accentGreen}
+		if (batteryPercent >  25)	{ return Theme.accentYellow}
+		if (batteryPercent >  5)	{ return Theme.accentOrange}
+		if (batteryPercent <= 5)	{ return Theme.bgPrimary}
 	}
 
-	property bool hasBattery:	false
-	property real batteryPercent:	100
+	property bool hasBattery:	true
+	property real batteryPercent:	Math.round(UPower.displayDevice.percentage*100)
 	property bool showPercentage:	false
+	property bool isCharging:	UPower.displayDevice.state === UPowerDeviceState.Charging
 
 	function checkBattery() {
 		if (UPower.displayDevice.isPresent) {
 			hasBattery = UPower.displayDevice.isPresent
 		}
 	}
-
 	Component.onCompleted: checkBattery()
 	
 	visible:	hasBattery
@@ -46,19 +46,20 @@ Rectangle {
 			id: iconDisplay
 		
 		//text:			(root.batteryPercent + "%")
-			font.family:			Gruvbox.fontFamily
-			font.pointSize:			Gruvbox.fontSizePrimary
+			font.family:			Theme.fontFamily
+			font.pointSize:			Theme.fontSizePrimary
 			font.bold:			true
 
 
 			color: {
-				if (root.batteryPercent == 100) {return "#b8bb26"}
-				if (root.batteryPercent >   50)	{return Gruvbox.textPrimary}
-				if (root.batteryPercent <=   5) {return "#fb4934"}
-				else {return Gruvbox.textPrimary}
+				if (root.batteryPercent == 100) {return Theme.highlightGreen}
+				if (root.batteryPercent >   50)	{return Theme.textPrimary}
+				if (root.batteryPercent <=   5) {return Theme.highlightRed}
+				else {return Theme.textPrimary}
 			}
 
 			property string batIcon: {
+				if (root.isCharging) {return "󰂄"}
 				if (root.batteryPercent == 100) {return "󰁹"}
 				if (root.batteryPercent > 90)	{return "󰂂"}
 				if (root.batteryPercent > 80)	{return "󰂁"}
@@ -74,28 +75,19 @@ Rectangle {
 			}
 			text:	iconDisplay.batIcon
 		
-			Timer {
-				interval:	1000
-				running:	true
-				repeat:		true
-				onTriggered: {
-					root.batteryPercent = Math.round(UPower.displayDevice.percentage*100)
-				}
-			}
 		Text {
 			id:		percentDisplay
 
 			visible:	root.showPercentage
 			text:{
 				if (root.showPercentage == false) {return ""}
-				else {return " " + root.batteryPercent + "%"}
+				else {return " | " + root.batteryPercent + "%"}
 			}	
 
-			font.family:		Gruvbox.fontFamily
+			font.family:		Theme.fontFamily
 			font.bold:		true
-			font.pointSize:		Gruvbox.fontSizePrimary
-			color:			Gruvbox.textPrimary
-			anchors.left:		iconDisplay.right
+			font.pointSize:		Theme.fontSizePrimary
+			color:			Theme.textPrimary
 		}	
 	}
 	}

@@ -8,15 +8,15 @@ window {
 }
 
 button {
-	margin: 180px 0px;
-    border-radius: 0;
-    border-color: #282828;
-	text-decoration-color: #fbf1c7;
-    color: #fbf1c7;
+	margin: 90px 0px;
+    border-radius: 2;
+    border-color: #443832;
+	text-decoration-color: #fbf1d0;
+    color: #ede4c5;
 	opacity: 0.8;
-	background-color: #3c3836;
+	background-color: #383228;
 	border-style: solid;
-	border-width: 1px;
+	border-width: 2px;
 	background-repeat: no-repeat;
 	background-position: center;
 	background-size: 20%;
@@ -27,23 +27,23 @@ button {
 }
 
 button:focus {
-	background-color: #98971a;
+	background-color: #4fd95c;
 	outline-style: none;
 	background-size: 25%;
 }
 
  button:active {
-	background-color: #689d6a;
+	background-color: #89981a;
 	outline-style: none;
 	background-size: 25%
 	
 }
 
  button:hover {
-	background-color: #cc2414;
+	background-color: #aeba30;
 	outline-style: none;
 	background-size: 35%;
-	margin: 152px 0px;
+	margin: 50px 0px;
 	border-radius: 28px;
 }
 

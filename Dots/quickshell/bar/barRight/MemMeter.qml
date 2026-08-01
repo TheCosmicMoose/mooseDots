@@ -10,10 +10,10 @@ import "../../services/"
 Rectangle {
 	id: root
 
-	height:		Metrics.wsDotSize
-	width:		Metrics.wsDotSize
+	height:		Theme.modDotSize
+	width:		Theme.modDotSize
 	radius:		height/2
-	color:		Gruvbox.accentRed
+	color:		Theme.accentRed
 
 	property string icon:		""
 	property real memUsage:		Math.floor(parseFloat(SystemInfo.memoryUsage))/100
@@ -48,13 +48,13 @@ Rectangle {
 
 				ctx.lineCap =		"round";
 				ctx.lineWidth =		progressMeter.lineWidth;
-				ctx.strokeStyle = 	"#fb4934";
+				ctx.strokeStyle = 	Theme.highlightRed;
 				ctx.beginPath();
 				ctx.arc(centerX, centerY, progressMeter.meterRadius, start, start + total, false);
 				ctx.stroke();
 
 				if (progressMeter.angle > 0) {
-					ctx.strokeStyle =	Gruvbox.textSecondary;
+					ctx.strokeStyle =	Theme.textSecondary;
 					ctx.beginPath();
 					ctx.arc(centerX, centerY, progressMeter.meterRadius, start, start + progress, false);
 					ctx.stroke();
@@ -71,9 +71,9 @@ Rectangle {
 		id: icon
 
 		anchors.centerIn:	parent
-		font.family:		Gruvbox.fontFamily
-		color:			Gruvbox.textPrimary
-		font.pixelSize:		12
+		font.family:		Theme.fontFamily
+		color:			Theme.textPrimary
+		font.pixelSize:		Theme.fontSizePrimary
 		font.bold:		root.showDetails
 		text: {
 			if (root.showDetails) {

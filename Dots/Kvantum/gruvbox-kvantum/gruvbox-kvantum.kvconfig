@@ -71,14 +71,14 @@ intensity=1.00
 saturation=1.00
 
 [GeneralColors]
-window.color=#3c3836
-base.color=#3c3836
-alt.base.color=#282828
-button.color=#3c4454
-light.color=#282828
-mid.light.color=#282828
-dark.color=#282828
-mid.color=#282828
+window.color=#383228
+base.color=#383228
+alt.base.color=#443832
+button.color=#59564a
+light.color=#868288
+mid.light.color=#443832
+dark.color=#383228
+mid.color=#443832
 highlight.color=#b8bb26
 inactive.highlight.color=#282828
 text.color=#d8dee9

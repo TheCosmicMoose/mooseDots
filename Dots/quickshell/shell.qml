@@ -22,7 +22,7 @@ ShellRoot{
 					anchors.right: true
 					implicitHeight: 40
 				}
-				AudioOSD {}
+				//AudioOSD {}
 			}
 		}
 	}

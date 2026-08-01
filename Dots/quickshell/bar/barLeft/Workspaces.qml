@@ -6,10 +6,10 @@ import "../../theme"
 Rectangle {
 	id: root
 	
-	color: 			Gruvbox.bgSecondary
-	radius:			Metrics.cornerRadius
+	color: 			Theme.bgSecondary
+	radius:			Theme.dotRadius
 	width: 			workspaceRow.width
-	height: 		Metrics.wsDotSize
+	height: 		Theme.modDotSize
 
 	
 	property string configProvider: "lua"
@@ -98,7 +98,7 @@ Rectangle {
 	Row {
 		id: 			workspaceRow
 		anchors.centerIn: 	parent
-		spacing: 		Metrics.wsSpacing
+		spacing: 		Theme.modSpacing
 		visible:		opacity > 0
 
 
@@ -113,19 +113,19 @@ Rectangle {
 				property bool isUrgent: ws !== undefined && ws.urgent
 				property bool hovered:	false
 
-				height: Metrics.wsDotSize
-				radius: height/2
-				width: isActive ? Metrics.wsActiveWidth : Metrics.wsDotSize
+				height: Theme.modDotSize
+				radius: Theme.dotRadius
+				width: isActive ? Theme.wsActiveWidth : Theme.modDotSize
 
 				color: {
-					if (hovered && isActive) return "#fb4934"
-					if (!hovered && isActive)	return Gruvbox.accentRed
-					if (hovered && isUrgent) return "#fabd2f"
-					if (!hovered && isUrgent)	return Gruvbox.accentYellow
-					if (hovered && isOccupied) return "#928374"
-					if (!hovered && isOccupied) return Gruvbox.bgModule
-					else if (hovered) return "#504945"
-					else return Gruvbox.bgSecondary
+					if (hovered && isActive) return Theme.highlightRed
+					if (!hovered && isActive)	return Theme.accentRed
+					if (hovered && isUrgent) return Theme.highlightYellow
+					if (!hovered && isUrgent)	return Theme.accentYellow
+					if (hovered && isOccupied) return Theme.accentGray
+					if (!hovered && isOccupied) return Theme.bgModule
+					else if (hovered) return Theme.bgModule
+					else return Theme.bgSecondary
 				}
 
 				Behavior on width { NumberAnimation { duration: 200; } }
@@ -166,13 +166,13 @@ Rectangle {
 						if (index + 1 == 5) return "󰟃"
 					}	
 					color: {
-						if (isActive) return Gruvbox.textPrimary
-						if (isUrgent) return Gruvbox.textSecondary
-						return Gruvbox.textSecondary
+						if (isActive) return Theme.textPrimary
+						if (isUrgent) return Theme.textSecondary
+						return Theme.textSecondary
 					}
 					font {
-						family:		Gruvbox.fontFamily
-						pointSize:	Gruvbox.fontSizePrimary
+						family:		Theme.fontFamily
+						pointSize:	Theme.fontSizePrimary
 					}
 					topPadding: 4
 				}
